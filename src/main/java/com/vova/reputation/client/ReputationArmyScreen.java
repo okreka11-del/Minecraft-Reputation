@@ -575,6 +575,14 @@ public final class ReputationArmyScreen extends Screen {
         // Truncate the explanation after the shortcut, never the shortcut itself.
         int headingWidth = Math.max(1, w - 16);
         String heading = font.plainSubstrByWidth(headingText, headingWidth);
+        // On very narrow screens retain the retry shortcut rather than clipping it
+        // behind the emergency retreat explanation.
+        if (height < 165 && !playerInactive && !refreshing
+                && (refreshFailed || staleSquad || available == 0)
+                && font.width(headingText) > headingWidth) {
+            String compact = refreshFailed || staleSquad ? "R: обновить · 4" : "0: проверить · 4";
+            heading = font.plainSubstrByWidth(compact, headingWidth);
+        }
         // Compact GUI scales hide the secondary status row. Keep critical
         // server/time-out feedback visible in the heading itself, using the
         // same accessible status palette as the full-size panel.
@@ -648,7 +656,7 @@ public final class ReputationArmyScreen extends Screen {
                     int remainingWidth = barWidth * (120 - elapsed) / 120;
                     g.fill(left, barY, right, barY + barHeight, 0xFF9D825A);
                     if (remainingWidth > 0) {
-                        int color = elapsed >= 60 ? 0xFF956019 : 0xFF28613C;
+                        int color = snapshotExpiring ? 0xFF956019 : 0xFF28613C;
                         g.fill(left, barY, left + remainingWidth, barY + barHeight, color);
                     }
                 }
