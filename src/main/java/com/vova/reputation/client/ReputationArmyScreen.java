@@ -932,8 +932,8 @@ public final class ReputationArmyScreen extends Screen {
             }
             return true;
         }
-        // Page Up / Page Down jump three available controls at a time, wrapping
-        // through Close instead of getting stuck at the list boundary. This
+        // Page Up / Page Down jump three available controls at a time, stopping
+        // at the list boundary just like mouse-wheel navigation. This
         // lets keyboard-only players reach the opposite end with one gesture,
         // without activating a command or sending a network packet.
         if (keyCode == GLFW.GLFW_KEY_PAGE_UP || keyCode == GLFW.GLFW_KEY_PAGE_DOWN) {
@@ -945,10 +945,9 @@ public final class ReputationArmyScreen extends Screen {
                 // With no focused control, start just outside the corresponding
                 // edge. Page Up should reach the last available control, not
                 // unexpectedly land several commands into the list.
-                int start = current < 0 ? (direction > 0 ? -1 : selectable.size()) : current;
                 int next = current < 0
                     ? (direction > 0 ? 0 : selectable.size() - 1)
-                    : Math.floorMod(start + direction * Math.min(3, selectable.size()), selectable.size());
+                    : Math.max(0, Math.min(selectable.size() - 1, current + direction * 3));
                 setFocused(selectable.get(next));
             }
             return true;
