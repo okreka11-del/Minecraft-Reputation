@@ -813,7 +813,9 @@ public final class ReputationArmyScreen extends Screen {
         // operating system or accessibility tools. Never dismiss the tactical
         // panel because a modified shortcut happens to share its base key.
         // Shift remains usable for layouts that require it to type the binding.
-        if (ReputationKeys.ARMY.matches(keyCode, scanCode)
+        // Reserve Backspace for emergency retreat even when the army key is remapped to it.
+        if (keyCode != GLFW.GLFW_KEY_BACKSPACE
+                && ReputationKeys.ARMY.matches(keyCode, scanCode)
                 && (modifiers & (GLFW.GLFW_MOD_CONTROL | GLFW.GLFW_MOD_ALT
                     | GLFW.GLFW_MOD_SUPER)) == 0) {
             onClose();
