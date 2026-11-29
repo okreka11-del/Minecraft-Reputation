@@ -342,17 +342,14 @@ public final class ReputationArmyScreen extends Screen {
         // Never leave keyboard/controller focus on a disabled order after death or
         // a spectator switch. Restore the first command when control returns.
         if (availabilityChanged) {
-            // An automatic squad refresh must not steal keyboard focus from Close
-            // when wolves walk back into range. Only move focus if the currently
-            // selected control has become disabled (or no control is selected).
-            if (getFocused() instanceof Button focused && !focused.active && closeButton != null) {
-                // A server refresh must not silently substitute a different tactical order.
-                // Emergency retreat remains available through its explicit shortcut.
-                pendingWheelScroll = 0;
-                setFocused(closeButton);
-            } else if (enabled && !orderButtons.isEmpty()
+            // The selectable list changed. A partial trackpad gesture from the
+            // previous list must never select a different tactical command.
+            pendingWheelScroll = 0;
+            // Preserve explicit active selections, including Close. If focus
+            // was lost or disabled, recover to a non-command control.
+            if (closeButton != null
                     && (!(getFocused() instanceof Button focused) || !focused.active)) {
-                setFocused(orderButtons.get(0));
+                setFocused(closeButton);
             }
         }
         if (!enabled) {
