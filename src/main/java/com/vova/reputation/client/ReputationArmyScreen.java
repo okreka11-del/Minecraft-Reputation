@@ -346,7 +346,10 @@ public final class ReputationArmyScreen extends Screen {
             // when wolves walk back into range. Only move focus if the currently
             // selected control has become disabled (or no control is selected).
             if (getFocused() instanceof Button focused && !focused.active && closeButton != null) {
-                setFocused(retreatEnabled && orderButtons.size() > 3 ? orderButtons.get(3) : closeButton);
+                // A server refresh must not silently substitute a different tactical order.
+                // Emergency retreat remains available through its explicit shortcut.
+                pendingWheelScroll = 0;
+                setFocused(closeButton);
             } else if (enabled && !orderButtons.isEmpty()
                     && (!(getFocused() instanceof Button focused) || !focused.active)) {
                 setFocused(orderButtons.get(0));
