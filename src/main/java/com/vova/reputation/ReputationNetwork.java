@@ -1112,8 +1112,9 @@ public final class ReputationNetwork {
                         // environmental cold damage, even if its feet are clear.
                         // Powder snow is unsafe immediately on entry, before the
                         // freezing timer begins to report cold damage.
-                        if (!wolf.onGround() || wolf.isInWater() || wolf.isInLava()
-                                || wolf.isOnFire() || wolf.isFreezing() || wolf.isInPowderSnow) continue;
+                        if (!wolf.onGround() || wolf.isInWaterOrBubble() || wolf.isInLava()
+                                || wolf.isOnFire() || wolf.isFreezing() || wolf.isInPowderSnow
+                                || wolf.getAirSupply() < wolf.getMaxAirSupply() / 2) continue;
                         // A seated guard cannot step away from damaging terrain.
                         // Check the actual wolf position on the server, not the
                         // owner's position or a client-supplied coordinate.
@@ -1367,7 +1368,7 @@ public final class ReputationNetwork {
                             + " не смогли начать движение. Подведите отряд ближе или устраните препятствия."), true);
                 } else if (payload.order() == 1 && changed == 0) {
                     player.sendSystemMessage(net.minecraft.network.chat.Component.literal(
-                        "Охрана не назначена: волки не стоят на земле или находятся рядом с опасными блоками."), true);
+                        "Охрана не назначена: волки не стоят на земле, задыхаются или находятся рядом с опасными блоками."), true);
                 } else if (payload.order() == 2 && changed == 0) {
                     player.sendSystemMessage(net.minecraft.network.chat.Component.literal(
                         "Сбор не удался: " + rallyNoPath + " волков не находят путь, " + rallyNavigationRejected
