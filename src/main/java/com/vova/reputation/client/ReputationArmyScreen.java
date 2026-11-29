@@ -317,7 +317,8 @@ public final class ReputationArmyScreen extends Screen {
             // A stale squad overview still permits emergency disengage. Give
             // keyboard/controller users immediate access to that safety action
             // instead of focusing Close while the retreat button is enabled.
-            setInitialFocus(canIssueOrders() ? follow : canRetreat() ? disengage : closeButton);
+            setInitialFocus(previousFocus >= 0 ? closeButton
+                : canIssueOrders() ? follow : canRetreat() ? disengage : closeButton);
         }
     }
 
