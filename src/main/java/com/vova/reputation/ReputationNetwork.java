@@ -264,6 +264,10 @@ public final class ReputationNetwork {
                 // actionable reason the command cannot run. Scan only once per order.
                 var wolves = ownedWolves(player);
                 if (wolves.isEmpty()) {
+                    // A command uses a fresh authoritative scan; immediately correct a stale G-panel count.
+                    armyOrderData.putInt("reputationCachedArmyCount", 0);
+                    armyOrderData.putBoolean("reputationHasArmyRefreshTick", false);
+                    PacketDistributor.sendToPlayer(player, new ArmyOverview(0));
                     player.sendSystemMessage(net.minecraft.network.chat.Component.literal(
                         "Приказ не выполнен: ваших приручённых волков нет в радиусе 24 блоков."), true);
                     return;
