@@ -263,11 +263,17 @@ public final class ReputationNetwork {
                 // "no marked target" / "unsafe destination" error instead of the
                 // actionable reason the command cannot run. Scan only once per order.
                 var wolves = ownedWolves(player);
+                // Every accepted attempt already has an authoritative snapshot. Reuse it
+                // for the next overview request and correct positive as well as zero counts.
+                armyOrderData.putInt("reputationCachedArmyCount", wolves.size());
+                armyOrderData.putString("reputationCachedArmyDimension", player.level().dimension().location().toString());
+                armyOrderData.putInt("reputationCachedArmyX", player.blockPosition().getX());
+                armyOrderData.putInt("reputationCachedArmyY", player.blockPosition().getY());
+                armyOrderData.putInt("reputationCachedArmyZ", player.blockPosition().getZ());
+                armyOrderData.putBoolean("reputationHasArmyRefreshTick", true);
+                armyOrderData.putInt("reputationLastArmyRefreshTick", player.tickCount);
+                PacketDistributor.sendToPlayer(player, new ArmyOverview(wolves.size()));
                 if (wolves.isEmpty()) {
-                    // A command uses a fresh authoritative scan; immediately correct a stale G-panel count.
-                    armyOrderData.putInt("reputationCachedArmyCount", 0);
-                    armyOrderData.putBoolean("reputationHasArmyRefreshTick", false);
-                    PacketDistributor.sendToPlayer(player, new ArmyOverview(0));
                     player.sendSystemMessage(net.minecraft.network.chat.Component.literal(
                         "Приказ не выполнен: ваших приручённых волков нет в радиусе 24 блоков."), true);
                     return;
