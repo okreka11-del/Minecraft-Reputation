@@ -349,6 +349,14 @@ public final class ReputationNetwork {
                     var markedFeet = candidate.blockPosition();
                     var markedHead = markedFeet.above();
                     var markedLevel = player.serverLevel();
+                    // A target outside the world border cannot be reached safely.
+                    // Reject before changing any wolf's stance or inspecting blocks.
+                    if (!markedLevel.getWorldBorder().isWithinBounds(markedFeet)
+                            || !markedLevel.getWorldBorder().isWithinBounds(markedHead)) {
+                        player.sendSystemMessage(net.minecraft.network.chat.Component.literal(
+                            "Цель за границей мира: отряд сохранит текущий приказ."), true);
+                        return;
+                    }
                     if (!markedLevel.hasChunkAt(markedFeet) || !markedLevel.hasChunkAt(markedHead)
                             || markedLevel.getBlockState(markedFeet).is(net.minecraft.world.level.block.Blocks.NETHER_PORTAL)
                             || markedLevel.getBlockState(markedHead).is(net.minecraft.world.level.block.Blocks.NETHER_PORTAL)
