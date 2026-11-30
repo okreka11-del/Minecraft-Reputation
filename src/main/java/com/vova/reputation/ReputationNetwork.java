@@ -1423,7 +1423,8 @@ public final class ReputationNetwork {
                 Minecraft.getInstance().setScreen(new ReputationDialogueScreen(payload.entityId(), payload.score(), payload.greeting()))));
         registrar.playToServer(DialogueAction.TYPE, DialogueAction.STREAM_CODEC,
             (payload, context) -> context.enqueueWork(() -> {
-                if (!(context.player() instanceof ServerPlayer player) || payload.action() != 1) return;
+                if (!(context.player() instanceof ServerPlayer player) || payload.action() != 1
+                        || !player.isAlive() || player.isSpectator()) return;
                 var entity = player.serverLevel().getEntity(payload.entityId());
                 if (entity instanceof net.minecraft.world.entity.npc.Villager villager
                         && villager.isAlive()
