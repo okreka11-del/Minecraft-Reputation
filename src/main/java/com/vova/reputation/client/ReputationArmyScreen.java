@@ -609,7 +609,19 @@ public final class ReputationArmyScreen extends Screen {
             int statusColor = playerInactive || refreshFailed || staleSquad
                 ? 0xFF9E3030 : refreshing || snapshotExpiring ? 0xFF956019
                 : available > 0 ? 0xFF28613C : 0xFF705438;
-            g.drawString(font, font.plainSubstrByWidth(count, Math.max(0, w - 16)), x + 8, y + 25, statusColor, false);
+            // Keep retry and emergency shortcuts visible on narrow windows even
+            // when the full-height layout has room for the secondary status row.
+            int statusWidth = Math.max(0, w - 16);
+            if (!playerInactive && font.width(count) > statusWidth) {
+                if (refreshing) {
+                    count = "4: отступить · " + manualRefreshSecondsRemaining() + " с";
+                } else if (refreshFailed || staleSquad || available == 0) {
+                    count = "R: обновить · 4: отступить";
+                } else {
+                    count = "Волки: " + available + " · " + squadSnapshotSecondsRemaining() + " с";
+                }
+            }
+            g.drawString(font, font.plainSubstrByWidth(count, statusWidth), x + 8, y + 25, statusColor, false);
         }
         // Keep the verification progress visible even on compact GUI scales:
         // previously the entire bar disappeared below 165px, leaving only text.
