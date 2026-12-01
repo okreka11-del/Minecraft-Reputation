@@ -931,7 +931,9 @@ public final class ReputationNetwork {
                         var wolfHead = wolfFeet.above();
                         var wolfFeetState = wolf.level().getBlockState(wolfFeet);
                         var wolfHeadState = wolf.level().getBlockState(wolfHead);
-                        if (wolfFeetState.is(net.minecraft.world.level.block.Blocks.CACTUS)
+                        if (wolfFeetState.is(net.minecraft.world.level.block.Blocks.COBWEB)
+                                || wolfHeadState.is(net.minecraft.world.level.block.Blocks.COBWEB)
+                                || wolfFeetState.is(net.minecraft.world.level.block.Blocks.CACTUS)
                                 || wolfHeadState.is(net.minecraft.world.level.block.Blocks.CACTUS)
                                 || wolfFeetState.is(net.minecraft.world.level.block.Blocks.SWEET_BERRY_BUSH)
                                 || wolfHeadState.is(net.minecraft.world.level.block.Blocks.SWEET_BERRY_BUSH)
@@ -995,7 +997,9 @@ public final class ReputationNetwork {
                         var waypointFeet = wolf.blockPosition();
                         var waypointFeetState = wolf.level().getBlockState(waypointFeet);
                         var waypointHeadState = wolf.level().getBlockState(waypointFeet.above());
-                        if (waypointFeetState.is(net.minecraft.world.level.block.Blocks.CACTUS)
+                        if (waypointFeetState.is(net.minecraft.world.level.block.Blocks.COBWEB)
+                                || waypointHeadState.is(net.minecraft.world.level.block.Blocks.COBWEB)
+                                || waypointFeetState.is(net.minecraft.world.level.block.Blocks.CACTUS)
                                 || waypointHeadState.is(net.minecraft.world.level.block.Blocks.CACTUS)
                                 || waypointFeetState.is(net.minecraft.world.level.block.Blocks.SWEET_BERRY_BUSH)
                                 || waypointHeadState.is(net.minecraft.world.level.block.Blocks.SWEET_BERRY_BUSH)
