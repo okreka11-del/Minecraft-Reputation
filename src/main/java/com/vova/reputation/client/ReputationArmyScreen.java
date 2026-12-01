@@ -999,6 +999,12 @@ public final class ReputationArmyScreen extends Screen {
             onClose();
             return true;
         }
+        // A mouse-bound army key must toggle the panel just like a keyboard binding.
+        // Give the configured binding precedence over ordinary panel clicks.
+        if (ReputationKeys.ARMY.matchesMouse(button)) {
+            onClose();
+            return true;
+        }
         // Synchronize widget hitboxes and focus before processing input between ticks.
         refreshOrderAvailability();
         // Do not carry a partial trackpad gesture into a mouse-selected command.
