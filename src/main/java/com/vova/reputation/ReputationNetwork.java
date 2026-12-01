@@ -986,8 +986,8 @@ public final class ReputationNetwork {
                         // Optional travel must not override a wolf escaping fire, freezing
                         // or immersion in water/lava. Preserve its current stance and navigation;
                         // Follow and emergency Retreat remain available.
-                        if (wolf.isOnFire() || wolf.isInLava() || wolf.isInPowderSnow || wolf.isFullyFrozen()
-                                || wolf.isInWaterOrBubble()) {
+                        if (wolf.isOnFire() || wolf.isInLava() || wolf.isInPowderSnow || wolf.isFreezing()
+                                || wolf.isInWaterOrBubble() || wolf.getAirSupply() < wolf.getMaxAirSupply() / 2) {
                             waypointUnsafeWolf++;
                             continue;
                         }
