@@ -913,13 +913,13 @@ public final class ReputationNetwork {
                         // Even with plenty of air remaining, an immersed wolf should
                         // swim to safety instead of being forced into melee combat.
                         // This also covers bubble columns that can drag the pet away.
-                        if (wolf.isInWaterOrBubble()) {
+                        if (wolf.isInWaterOrBubble() || wolf.getAirSupply() < wolf.getMaxAirSupply() / 2) {
                             attackLowAir++;
                             continue;
                         }
                         // A wolf trapped in powder snow or already freezing must not
                         // be ordered deeper into combat. Retreat remains available.
-                        if (wolf.isInPowderSnow || wolf.isFullyFrozen()) {
+                        if (wolf.isInPowderSnow || wolf.isFreezing()) {
                             attackFreezing++;
                             continue;
                         }
