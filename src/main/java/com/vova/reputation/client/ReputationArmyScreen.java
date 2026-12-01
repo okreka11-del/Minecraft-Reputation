@@ -999,9 +999,10 @@ public final class ReputationArmyScreen extends Screen {
             onClose();
             return true;
         }
-        // A mouse-bound army key must toggle the panel just like a keyboard binding.
-        // Give the configured binding precedence over ordinary panel clicks.
-        if (ReputationKeys.ARMY.matchesMouse(button)) {
+        // A mouse-bound army key toggles the panel, except for primary clicks:
+        // binding the army key to left mouse must not make every command and
+        // the Close button unusable. Outside-panel primary clicks already close.
+        if (button != GLFW.GLFW_MOUSE_BUTTON_LEFT && ReputationKeys.ARMY.matchesMouse(button)) {
             onClose();
             return true;
         }
