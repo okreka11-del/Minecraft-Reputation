@@ -445,7 +445,8 @@ public final class ReputationArmyScreen extends Screen {
         super.tick();
         // Portal travel can leave this client-side Screen alive briefly while
         // the server switches levels. Close instead of showing stale orders.
-        if (!isPlayerClockValid() || !isOriginalDimension()) {
+        if (!isPlayerClockValid() || !isOriginalDimension()
+                || !minecraft.player.isAlive() || minecraft.player.isSpectator()) {
             onClose();
             return;
         }
