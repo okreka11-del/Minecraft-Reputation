@@ -504,7 +504,8 @@ public final class ReputationArmyScreen extends Screen {
         // over the book, trading screen or another active interface.
         if (minecraft == null || minecraft.screen != this) return;
         // Do not paint the previous dimension's squad during the frame before tick closes it.
-        if (!isOriginalDimension() || !isPlayerClockValid()) return;
+        if (!isOriginalDimension() || !isPlayerClockValid()
+                || !minecraft.player.isAlive() || minecraft.player.isSpectator()) return;
         refreshOrderAvailability();
         // Keep the world fully visible behind squad commands; no fullscreen dim layer.
         int w = Math.max(1, Math.min(238, width - 16));
