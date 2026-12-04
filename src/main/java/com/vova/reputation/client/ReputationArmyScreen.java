@@ -198,7 +198,8 @@ public final class ReputationArmyScreen extends Screen {
         // A delayed server reply can arrive after a portal transfer or respawn,
         // before the next screen tick has closed this old menu. Never let that
         // reply overwrite the old timestamp and re-enable stale commands.
-        if (!isOriginalDimension() || !isPlayerClockValid()) {
+        if (!isOriginalDimension() || !isPlayerClockValid()
+                || !minecraft.player.isAlive() || minecraft.player.isSpectator()) {
             onClose();
             return;
         }
