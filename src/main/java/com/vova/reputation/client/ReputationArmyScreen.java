@@ -815,7 +815,8 @@ public final class ReputationArmyScreen extends Screen {
         if (minecraft == null || minecraft.screen != this) return true;
         // A portal transfer or respawn can happen before the next screen tick.
         // Reject input on the old tactical panel immediately.
-        if (!isOriginalDimension() || !isPlayerClockValid()) {
+        if (!isOriginalDimension() || !isPlayerClockValid()
+                || !minecraft.player.isAlive() || minecraft.player.isSpectator()) {
             onClose();
             return true;
         }
@@ -997,7 +998,8 @@ public final class ReputationArmyScreen extends Screen {
     @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {
         // Ignore delayed clicks after a different GUI has become active.
         if (minecraft == null || minecraft.screen != this) return true;
-        if (!isOriginalDimension() || !isPlayerClockValid()) {
+        if (!isOriginalDimension() || !isPlayerClockValid()
+                || !minecraft.player.isAlive() || minecraft.player.isSpectator()) {
             onClose();
             return true;
         }
@@ -1149,7 +1151,8 @@ public final class ReputationArmyScreen extends Screen {
     @Override public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
         // An old wheel event must not close the replacement screen.
         if (minecraft == null || minecraft.screen != this) return true;
-        if (!isOriginalDimension() || !isPlayerClockValid()) {
+        if (!isOriginalDimension() || !isPlayerClockValid()
+                || !minecraft.player.isAlive() || minecraft.player.isSpectator()) {
             onClose();
             return true;
         }
