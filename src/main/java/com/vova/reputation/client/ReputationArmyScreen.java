@@ -823,6 +823,12 @@ public final class ReputationArmyScreen extends Screen {
         }
         // Synchronize widget hitboxes and focus before processing input between ticks.
         refreshOrderAvailability();
+        // Escape must remain a reliable cancel action even when the army binding
+        // or a focused widget changes. Never route it through command activation.
+        if (keyCode == GLFW.GLFW_KEY_ESCAPE) {
+            onClose();
+            return true;
+        }
         // The configurable army key takes precedence over numeric shortcuts.
         // Otherwise remapping G to 1-7 would accidentally issue an order instead
         // of closing the panel (and a remapped navigation key would move focus).
