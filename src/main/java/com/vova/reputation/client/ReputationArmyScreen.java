@@ -376,7 +376,7 @@ public final class ReputationArmyScreen extends Screen {
         // At extreme GUI scales the numeric prefix itself can exceed the button.
         // Show only the shortcut (or no glyph if even that cannot fit) rather than
         // allowing the label to bleed into adjacent controls or outside the panel.
-        if (font.width(prefix) > availableWidth) {
+        if (font.width(prefix) + font.width("…") > availableWidth) {
             String digit = Integer.toString(shortcut);
             return Component.literal(font.width(digit) <= availableWidth ? digit : "");
         }
@@ -385,9 +385,12 @@ public final class ReputationArmyScreen extends Screen {
         // silently appear complete at large GUI scales or narrow windows.
         if (font.width(name) <= textWidth) return Component.literal(prefix + name);
         String ellipsis = "…";
-        int visibleWidth = Math.max(0, textWidth - font.width(ellipsis));
-        return Component.literal(prefix + font.plainSubstrByWidth(name, visibleWidth)
-            + (textWidth >= font.width(ellipsis) ? ellipsis : ""));
+        int ellipsisWidth = font.width(ellipsis);
+        if (textWidth < ellipsisWidth) {
+            // Preserve the shortcut and any readable part of the command on narrow screens.
+            return Component.literal(prefix + font.plainSubstrByWidth(name, textWidth));
+        }
+        return Component.literal(prefix + font.plainSubstrByWidth(name, textWidth - ellipsisWidth) + ellipsis);
     }
 
     // Fit all six commands into short GUI-scaled windows without fractional font scaling.
