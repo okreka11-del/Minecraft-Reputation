@@ -1006,6 +1006,11 @@ public final class ReputationArmyScreen extends Screen {
     // blur-free panel and needs to return to normal camera control quickly.
     // Only left-click activates ordinary orders; retreat is an emergency exception.
     @Override public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        // Invalid pointer coordinates must not activate orders or dismiss the panel.
+        if (!Double.isFinite(mouseX) || !Double.isFinite(mouseY)) {
+            pendingWheelScroll = 0;
+            return true;
+        }
         // Ignore delayed clicks after a different GUI has become active.
         if (minecraft == null || minecraft.screen != this) return true;
         if (!isOriginalDimension() || !isPlayerClockValid()
