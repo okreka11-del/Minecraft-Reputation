@@ -1161,6 +1161,11 @@ public final class ReputationArmyScreen extends Screen {
     @Override public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
         // An old wheel event must not close the replacement screen.
         if (minecraft == null || minecraft.screen != this) return true;
+        // Invalid pointer coordinates must not bypass panel bounds or carry a partial gesture.
+        if (!Double.isFinite(mouseX) || !Double.isFinite(mouseY)) {
+            pendingWheelScroll = 0;
+            return true;
+        }
         if (!isOriginalDimension() || !isPlayerClockValid()
                 || !minecraft.player.isAlive() || minecraft.player.isSpectator()) {
             onClose();
