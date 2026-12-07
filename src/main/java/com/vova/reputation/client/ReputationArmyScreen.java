@@ -487,9 +487,11 @@ public final class ReputationArmyScreen extends Screen {
             return;
         }
         if (now - lastAutomaticRefreshTick < 40) return;
-        lastAutomaticRefreshTick = now;
+        // A recent manual scan must not postpone the next automatic scan by
+        // another full interval. Advance the polling clock only when sending.
         if (lastRefreshTick != Integer.MIN_VALUE && now >= lastRefreshTick
             && now - lastRefreshTick < 10) return;
+        lastAutomaticRefreshTick = now;
         lastRefreshTick = now;
         PacketDistributor.sendToServer(new ReputationNetwork.ArmyRequest());
     }
