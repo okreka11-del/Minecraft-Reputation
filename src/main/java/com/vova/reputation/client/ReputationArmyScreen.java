@@ -315,11 +315,10 @@ public final class ReputationArmyScreen extends Screen {
                 && orderButtons.get(previousFocus).active) {
             setInitialFocus(orderButtons.get(previousFocus));
         } else {
-            // A stale squad overview still permits emergency disengage. Give
-            // keyboard/controller users immediate access to that safety action
-            // instead of focusing Close while the retreat button is enabled.
-            setInitialFocus(previousFocus >= 0 ? closeButton
-                : canIssueOrders() ? follow : canRetreat() ? disengage : closeButton);
+            // Opening or rebuilding the panel must not arm a combat command.
+            // Explicit navigation or a numbered shortcut selects an order;
+            // Backspace remains available for emergency retreat.
+            setInitialFocus(closeButton);
         }
     }
 
