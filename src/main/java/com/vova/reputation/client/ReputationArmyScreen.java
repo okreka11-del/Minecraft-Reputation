@@ -471,7 +471,7 @@ public final class ReputationArmyScreen extends Screen {
         // A manual verification is already waiting for the server. Do not issue
         // a competing automatic scan that could overwrite its pending result.
         // Automatic polling resumes normally after the reply or timeout.
-        if (isManualRefreshPending()) return;
+        if (manualRefreshDeadlineTick != Integer.MIN_VALUE) return;
         // Once an explicit verification times out, do not let background polling
         // silently clear the warning with an unrelated late reply. The player
         // must request a fresh scan with R/F5, middle-click or the panel heading.
@@ -776,6 +776,13 @@ public final class ReputationArmyScreen extends Screen {
         if (isManualRefreshPending()) {
             minecraft.player.displayClientMessage(PENDING_SQUAD_HELP, true);
             return;
+        }
+        // A click can arrive after the deadline but before tick() processes it.
+        // Retire the expired request before accepting another manual scan.
+        if (hasManualRefreshExpired()) {
+            manualRefreshDeadlineTick = Integer.MIN_VALUE;
+            manualRefreshTimedOut = true;
+            refreshOrderAvailability();
         }
         int now = minecraft.player.tickCount;
         if (lastRefreshTick != Integer.MIN_VALUE && now >= lastRefreshTick
