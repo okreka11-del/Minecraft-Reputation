@@ -1067,19 +1067,9 @@ public final class ReputationArmyScreen extends Screen {
                 requestManualRefresh();
                 return true;
             }
-            // Right-clicking the emergency retreat control should perform the
-            // visible safety action, not silently close the panel. Right-click
-            // outside the panel still dismisses the tactical overlay.
-            // The server independently validates the retreat and its targets.
-            if (orderButtons.size() > 3) {
-                Button retreat = orderButtons.get(3);
-                if (retreat.active && retreat.visible
-                        && mouseX >= retreat.getX() && mouseX < retreat.getX() + retreat.getWidth()
-                        && mouseY >= retreat.getY() && mouseY < retreat.getY() + retreat.getHeight()) {
-                    issue(3);
-                    return true;
-                }
-            }
+            // Secondary clicks inspect every command, including retreat.
+            // Keep execution on primary click or explicit keyboard shortcuts so
+            // inspecting the emergency action cannot accidentally cancel combat.
             // A disabled command is still a visible control. Explain why it
             // cannot run rather than closing the tactical panel on right-click.
             // After a squad verification timeout the player can retry immediately.
