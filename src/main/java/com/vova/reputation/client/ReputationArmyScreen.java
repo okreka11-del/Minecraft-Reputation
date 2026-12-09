@@ -1155,6 +1155,9 @@ public final class ReputationArmyScreen extends Screen {
                 }
             }
         }
+        // Extra mouse buttons may be bound to other actions. Do not forward
+        // them to widgets: only an explicit primary click may execute an order.
+        if (button != GLFW.GLFW_MOUSE_BUTTON_LEFT) return true;
         return super.mouseClicked(mouseX, mouseY, button);
     }
 
