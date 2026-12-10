@@ -103,7 +103,7 @@ public final class ReputationKeys {
                 long sinceTap = now - lastShiftTap;
                 if (lastShiftTap != 0L && sinceTap >= 0L && sinceTap < 400_000_000L) {
                     lastShiftTap = 0L;
-                    if (now - lastFart > 1_500_000_000L) {
+                    if (lastFart == 0L || now - lastFart > 1_500_000_000L) {
                         PacketDistributor.sendToServer(new ReputationNetwork.FartRequest());
                         lastFart = now;
                     }
@@ -169,7 +169,7 @@ public final class ReputationKeys {
             if (mc.player != null && mc.screen == null) {
                 // One panel at a time: army takes priority over village and journal.
                 // Prevent simultaneous bound keys from racing to replace the GUI.
-                if (armyPressed) {
+                if (armyPressed && mc.player.isAlive() && !mc.player.isSpectator()) {
                     // A second deliberate G press cancels a stalled overview request.
                     // The server may still reply, but consumeArmyOpenRequest() will
                     // reject that late response instead of reopening the panel.
