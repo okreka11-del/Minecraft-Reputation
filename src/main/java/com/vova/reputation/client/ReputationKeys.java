@@ -39,7 +39,7 @@ public final class ReputationKeys {
         // cannot pass the first time check and fail the second inconsistently.
         long elapsed = System.nanoTime() - armyRequestNanos;
         boolean pending = armyOpenPending && mc.player != null
-            && mc.player == armyRequestPlayer && mc.screen == null
+            && mc.player == armyRequestPlayer && mc.screen == null && mc.isWindowActive()
             && mc.player.level().dimension() == armyRequestDimension
             && mc.player.isAlive() && !mc.player.isSpectator()
             && armyRequestNanos != 0L
@@ -147,7 +147,7 @@ public final class ReputationKeys {
                 mc.player.displayClientMessage(net.minecraft.network.chat.Component.translatable(
                     "reputation.army.overview_timeout"), true);
             }
-            if (mc.screen != null || mc.player == null || mc.player != armyRequestPlayer
+            if (!mc.isWindowActive() || mc.screen != null || mc.player == null || mc.player != armyRequestPlayer
                     || (armyOpenPending && mc.player.level().dimension() != armyRequestDimension)
                     || !mc.player.isAlive() || mc.player.isSpectator()
                     || (armyOpenPending && System.nanoTime() - armyRequestNanos < 0L)) {
@@ -166,7 +166,7 @@ public final class ReputationKeys {
             while (VILLAGE.consumeClick()) villagePressed = true;
             boolean journalPressed = false;
             while (JOURNAL.consumeClick()) journalPressed = true;
-            if (mc.player != null && mc.screen == null) {
+            if (mc.player != null && mc.screen == null && mc.isWindowActive()) {
                 // One panel at a time: army takes priority over village and journal.
                 // Prevent simultaneous bound keys from racing to replace the GUI.
                 if (armyPressed && mc.player.isAlive() && !mc.player.isSpectator()) {
