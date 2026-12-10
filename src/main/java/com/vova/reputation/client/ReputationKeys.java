@@ -87,7 +87,7 @@ public final class ReputationKeys {
                 lastShiftTap = 0;
                 shiftWasDown = shiftDown;
             }
-            if (mc.player != null && mc.screen == null && mc.player.isAlive()
+            if (mc.player != null && mc.screen == null && mc.isWindowActive() && mc.player.isAlive()
                     && !mc.player.isSpectator() && mc.player.getVehicle() == null
                     && !mc.player.isFallFlying() && !mc.player.isSwimming()
                     && !mc.player.isInWaterOrBubble() && !mc.player.onClimbable()
@@ -123,7 +123,7 @@ public final class ReputationKeys {
             // Sneak is also the dismount key. Never treat dismount attempts as
             // reputation-costing double-sneak gestures, including a tap made
             // immediately before mounting a vehicle.
-            if (mc.player == null || mc.screen != null || !mc.player.isAlive()
+            if (mc.player == null || mc.screen != null || !mc.isWindowActive() || !mc.player.isAlive()
                     || mc.player.isSpectator() || mc.player.getVehicle() != null
                     || mc.player.isFallFlying() || mc.player.isSwimming()
                     || mc.player.isInWaterOrBubble() || mc.player.onClimbable()
@@ -136,7 +136,7 @@ public final class ReputationKeys {
             // panel did not open and how to retry. Only show this once per request.
             // Cancel without a warning when the player changes or opens another GUI.
             if (armyOpenPending && mc.player != null && mc.player == armyRequestPlayer
-                    && mc.screen == null && mc.player.isAlive() && !mc.player.isSpectator()
+                    && mc.isWindowActive() && mc.screen == null && mc.player.isAlive() && !mc.player.isSpectator()
                     && mc.player.level().dimension() == armyRequestDimension
                     && armyRequestNanos != 0L
                     && System.nanoTime() - armyRequestNanos > 5_000_000_000L) {
