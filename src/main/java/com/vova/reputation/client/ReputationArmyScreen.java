@@ -418,7 +418,7 @@ public final class ReputationArmyScreen extends Screen {
         // A queued click or key event can outlive this overlay when another screen
         // replaces it (for example on disconnect or dimension transition). Never
         // send a combat order from an inactive tactical screen.
-        if (minecraft == null || minecraft.screen != this) return;
+        if (minecraft == null || minecraft.screen != this || !minecraft.isWindowActive()) return;
         if (order < 0 || order >= ORDER_SENT_MESSAGES.length) return;
         // Retreat (Backspace) is a safety override. The server independently
         // checks ownership, range, player state and the destination, so an
@@ -758,7 +758,7 @@ public final class ReputationArmyScreen extends Screen {
     private void requestManualRefresh() {
         // Ignore late input delivered after this screen has been replaced.
         // Otherwise a stale heading click could request a squad scan in a new UI.
-        if (minecraft == null || minecraft.screen != this) return;
+        if (minecraft == null || minecraft.screen != this || !minecraft.isWindowActive()) return;
         // A refresh packet from the old dimension could produce a misleading
         // squad snapshot after portal travel; wait for the new panel instead.
         // A respawn may reset the player clock before the next screen tick.
@@ -824,7 +824,7 @@ public final class ReputationArmyScreen extends Screen {
 
     @Override public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         // Stale queued input must not dismiss a newer screen after replacement.
-        if (minecraft == null || minecraft.screen != this) return true;
+        if (minecraft == null || minecraft.screen != this || !minecraft.isWindowActive()) return true;
         // A portal transfer or respawn can happen before the next screen tick.
         // Reject input on the old tactical panel immediately.
         if (!isOriginalDimension() || !isPlayerClockValid()
@@ -1020,7 +1020,7 @@ public final class ReputationArmyScreen extends Screen {
             return true;
         }
         // Ignore delayed clicks after a different GUI has become active.
-        if (minecraft == null || minecraft.screen != this) return true;
+        if (minecraft == null || minecraft.screen != this || !minecraft.isWindowActive()) return true;
         if (!isOriginalDimension() || !isPlayerClockValid()
                 || !minecraft.player.isAlive() || minecraft.player.isSpectator()) {
             onClose();
@@ -1166,7 +1166,7 @@ public final class ReputationArmyScreen extends Screen {
     // Enter/Space activation and the existing numbered shortcuts.
     @Override public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
         // An old wheel event must not close the replacement screen.
-        if (minecraft == null || minecraft.screen != this) return true;
+        if (minecraft == null || minecraft.screen != this || !minecraft.isWindowActive()) return true;
         // Invalid pointer coordinates must not bypass panel bounds or carry a partial gesture.
         if (!Double.isFinite(mouseX) || !Double.isFinite(mouseY)) {
             pendingWheelScroll = 0;
