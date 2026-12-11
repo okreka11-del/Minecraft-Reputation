@@ -272,7 +272,9 @@ public final class ReputationNetwork {
                 armyOrderData.putInt("reputationCachedArmyZ", player.blockPosition().getZ());
                 armyOrderData.putBoolean("reputationHasArmyRefreshTick", true);
                 armyOrderData.putInt("reputationLastArmyRefreshTick", player.tickCount);
-                PacketDistributor.sendToPlayer(player, new ArmyOverview(wolves.size()));
+                // Order results are reported through the action bar. An unsolicited overview
+                // can arrive after G is reopened and masquerade as the new scan response.
+                // Keep the cached count for the next explicit ArmyRequest instead.
                 if (wolves.isEmpty()) {
                     player.sendSystemMessage(net.minecraft.network.chat.Component.literal(
                         "Приказ не выполнен: ваших приручённых волков нет в радиусе 24 блоков."), true);
