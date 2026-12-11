@@ -29,6 +29,7 @@ public final class ReputationArmyScreen extends Screen {
     // A reconnect or respawn may start a new tick clock at the same value.
     private static net.minecraft.client.player.LocalPlayer refreshCooldownOwner;
     private int lastAutomaticRefreshTick = Integer.MIN_VALUE;
+    private boolean resumeScanAfterFocusLoss;
     // Distinguish a confirmed server snapshot from a stale count when periodic
     // requests receive no replies (for example during connection lag).
     private int lastSquadResponseTick = Integer.MIN_VALUE;
@@ -474,6 +475,7 @@ public final class ReputationArmyScreen extends Screen {
         if (!minecraft.isWindowActive()) {
             pendingWheelScroll = 0;
             lastAutomaticRefreshTick = now;
+            resumeScanAfterFocusLoss = true;
             return;
         }
         // A manual verification is already waiting for the server. Do not issue
@@ -484,7 +486,21 @@ public final class ReputationArmyScreen extends Screen {
         // silently clear the warning with an unrelated late reply. The player
         // must request a fresh scan with R/F5, middle-click or the panel heading.
         // This also avoids wasting packets while the connection is unresponsive.
-        if (manualRefreshTimedOut) return;
+        if (manualRefreshTimedOut) {
+            resumeScanAfterFocusLoss = false;
+            return;
+        }
+        // A long Alt-Tab can expire an otherwise healthy snapshot. Allow one
+        // bounded verification on return, not endless polling of a stale server.
+        if (resumeScanAfterFocusLoss) {
+            if (lastRefreshTick != Integer.MIN_VALUE && now >= lastRefreshTick
+                    && now - lastRefreshTick < 10) return;
+            resumeScanAfterFocusLoss = false;
+            if (isSquadSnapshotStale()) {
+                requestManualRefresh();
+                return;
+            }
+        }
         // Stop unattended polling after the last server-confirmed squad count
         // becomes stale. A disconnected or overloaded server must not receive
         // repeated scans forever while this overlay remains open. Keep the
