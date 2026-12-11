@@ -468,6 +468,14 @@ public final class ReputationArmyScreen extends Screen {
         if (minecraft.player == null || !minecraft.player.isAlive()
                 || minecraft.player.isSpectator()) return;
         int now = minecraft.player.tickCount;
+        // Do not scan squads while the player is using another application.
+        // Reset fractional wheel input and restart the polling interval on return,
+        // while still processing snapshot expiry and world changes above.
+        if (!minecraft.isWindowActive()) {
+            pendingWheelScroll = 0;
+            lastAutomaticRefreshTick = now;
+            return;
+        }
         // A manual verification is already waiting for the server. Do not issue
         // a competing automatic scan that could overwrite its pending result.
         // Automatic polling resumes normally after the reply or timeout.
