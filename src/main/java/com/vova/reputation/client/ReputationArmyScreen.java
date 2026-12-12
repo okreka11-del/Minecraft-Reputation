@@ -733,10 +733,10 @@ public final class ReputationArmyScreen extends Screen {
             }
             // A focused but disabled order must explain why it cannot be used,
             // not advertise an action that the server will reject.
-            String range = !canIssueOrders() && !hoveringClose && selectedOrder >= 0
-                // Emergency retreat remains available with a stale or pending
-                // squad snapshot; its preview must not claim it is disabled.
-                && !(selectedOrder == 3 && canRetreat())
+            String range = !hoveringClose && selectedOrder >= 0
+                && selectedOrder < orderButtons.size()
+                // Match the actual per-command availability, including retreat.
+                && !orderButtons.get(selectedOrder).active
                 ? (refreshing ? "4/Backspace: отступить · ждём сервер"
                     : refreshFailed || staleSquad ? "4/Backspace: отступить · R: обновить"
                     : playerInactive ? "Приказы сейчас недоступны"
