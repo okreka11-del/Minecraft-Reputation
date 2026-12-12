@@ -84,7 +84,7 @@ public final class ReputationArmyScreen extends Screen {
     private static final Component NO_SQUAD_HELP = Component.literal("Нет волков рядом: приручите волка или подойдите к своим питомцам. 0/R/F5, средняя кнопка мыши или заголовок — проверить отряд; 4/Backspace — экстренно прекратить бой у доступных волков.");
     private static final Component STALE_SQUAD_HELP = Component.literal("Состав отряда устарел. 0/R/F5, средняя кнопка мыши или заголовок — проверить снова; 4/Backspace — экстренное отступление.");
     private static final Component PENDING_SQUAD_HELP = Component.literal("Проверяем отряд: обычные приказы ждут сервер. Экстренное отступление доступно по 4/Backspace.");
-    private static final Component INACTIVE_PLAYER_HELP = Component.literal("Нельзя отдавать приказы отряду в режиме наблюдателя или после гибели.");
+    private static final Component INACTIVE_PLAYER_HELP = Component.literal("Приказы недоступны: игрок неактивен или мир изменился. Закройте панель и откройте её снова.");
     // Disabled commands share immutable status tooltips. Reusing one instance per
     // state avoids six allocations whenever a verification starts or times out.
     private static final Tooltip NO_SQUAD_TOOLTIP = Tooltip.create(NO_SQUAD_HELP);
@@ -94,8 +94,9 @@ public final class ReputationArmyScreen extends Screen {
     private static final Tooltip CLOSE_TOOLTIP = Tooltip.create(Component.literal("7 — Закрыть панель приказов без отправки команды. G или Esc также закрывают панель."));
 
     private Tooltip unavailableTooltip() {
-        if (minecraft != null && minecraft.player != null
-                && (!minecraft.player.isAlive() || minecraft.player.isSpectator())) {
+        if (!isOriginalDimension() || !isPlayerClockValid()
+                || (minecraft != null && minecraft.player != null
+                    && (!minecraft.player.isAlive() || minecraft.player.isSpectator()))) {
             return INACTIVE_PLAYER_TOOLTIP;
         }
         if (isManualRefreshPending()) return PENDING_SQUAD_TOOLTIP;
@@ -180,8 +181,9 @@ public final class ReputationArmyScreen extends Screen {
     }
 
     private Component unavailableHelp() {
-        return minecraft != null && minecraft.player != null
-            && (!minecraft.player.isAlive() || minecraft.player.isSpectator())
+        return !isOriginalDimension() || !isPlayerClockValid()
+            || (minecraft != null && minecraft.player != null
+                && (!minecraft.player.isAlive() || minecraft.player.isSpectator()))
             ? INACTIVE_PLAYER_HELP : isManualRefreshPending() ? PENDING_SQUAD_HELP
             : manualRefreshTimedOut || hasManualRefreshExpired() || isSquadSnapshotStale() ? STALE_SQUAD_HELP : NO_SQUAD_HELP;
     }
