@@ -737,9 +737,9 @@ public final class ReputationArmyScreen extends Screen {
                 && selectedOrder < orderButtons.size()
                 // Match the actual per-command availability, including retreat.
                 && !orderButtons.get(selectedOrder).active
-                ? (refreshing ? "4/Backspace: отступить · ждём сервер"
+                ? (playerInactive || !canRetreat() ? "Приказы сейчас недоступны"
+                    : refreshing ? "4/Backspace: отступить · ждём сервер"
                     : refreshFailed || staleSquad ? "4/Backspace: отступить · R: обновить"
-                    : playerInactive ? "Приказы сейчас недоступны"
                     : "0/R/F5 · проверить волков рядом")
                 : hoveringClose ? "Закрыть · вернуться в игру"
                 : selectedOrder >= 0 && selectedOrder < ORDER_PREVIEWS.length
