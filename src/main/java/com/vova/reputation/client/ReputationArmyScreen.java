@@ -1165,7 +1165,7 @@ public final class ReputationArmyScreen extends Screen {
         // Vanilla ignores clicks on inactive buttons without explaining why.
         // Give mouse users the same actionable server/status feedback that the
         // numbered keyboard shortcuts already provide, without sending an order.
-        if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT && !canIssueOrders()) {
+        if (button == GLFW.GLFW_MOUSE_BUTTON_LEFT) {
             for (Button orderButton : orderButtons) {
                 if (orderButton.visible && !orderButton.active
                         && mouseX >= orderButton.getX()
