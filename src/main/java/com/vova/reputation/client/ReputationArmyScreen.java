@@ -720,7 +720,13 @@ public final class ReputationArmyScreen extends Screen {
             // Hovering a command should describe that command even when a
             // different button still owns keyboard/controller focus.
             for (int i = 0; i < orderButtons.size(); i++) {
-                if (orderButtons.get(i).isMouseOver(mouseX, mouseY)) {
+                Button orderButton = orderButtons.get(i);
+                // Vanilla hover checks can exclude inactive widgets. Use the
+                // visible bounds so disabled orders also explain their state.
+                if (orderButton.visible && mouseX >= orderButton.getX()
+                        && mouseX < orderButton.getX() + orderButton.getWidth()
+                        && mouseY >= orderButton.getY()
+                        && mouseY < orderButton.getY() + orderButton.getHeight()) {
                     selectedOrder = i;
                     break;
                 }
