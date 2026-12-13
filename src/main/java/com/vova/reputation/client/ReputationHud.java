@@ -48,12 +48,20 @@ public final class ReputationHud {
         gui.fill(x + 5, y - 2, x + w - 5, y + h + 2, 0xFFB4863A);
         gui.fill(x + 3, y + 2, x + w - 3, y + h - 2, 0xFFB4863A);
         gui.fill(x + 6, y, x + w - 6, y + h, 0xFF241820);
-        for (int i = 7; i < w - 7; i += 2) {
-            int value = -100 + (int) ((i - 7) * 300.0 / (w - 14));
-            int color = colorAt(value);
-            gui.fill(x + i, y + 2, x + Math.min(w - 7, i + 2), y + h - 2, color);
-            gui.fill(x + i, y + 2, x + Math.min(w - 7, i + 2), y + 4, 0x44FFFFFF);
-            gui.fill(x + i, y + h - 4, x + Math.min(w - 7, i + 2), y + h - 2, 0x55000000);
+        // Merge adjacent segments of the same color into a single strip.
+        // Preserve the original pixel boundaries while reducing per-frame GUI fills.
+        for (int i = 7; i < w - 7;) {
+            int color = colorAt(-100 + (int) ((i - 7) * 300.0 / (w - 14)));
+            int end = i + 2;
+            while (end < w - 7 &&
+                colorAt(-100 + (int) ((end - 7) * 300.0 / (w - 14))) == color) {
+                end += 2;
+            }
+            end = Math.min(w - 7, end);
+            gui.fill(x + i, y + 2, x + end, y + h - 2, color);
+            gui.fill(x + i, y + 2, x + end, y + 4, 0x44FFFFFF);
+            gui.fill(x + i, y + h - 4, x + end, y + h - 2, 0x55000000);
+            i = end;
         }
         for (int i = 1; i < 15; i++) {
             int tick = x + 7 + i * (w - 14) / 15;
