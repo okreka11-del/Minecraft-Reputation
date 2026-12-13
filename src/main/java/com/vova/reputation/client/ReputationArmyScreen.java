@@ -1282,15 +1282,12 @@ public final class ReputationArmyScreen extends Screen {
         // number of steps to keep unusually large deltas predictable.
         int steps = Math.min(3, wholeSteps);
         // Without keyboard focus, begin at the edge matching the wheel direction.
-        // One notch selects the edge action; a multi-notch wheel event advances
-        // the remaining steps rather than silently discarding them.
         // When nothing is focused, the first wheel gesture must select the
         // nearest edge action regardless of how many notches the device bundles.
         // Otherwise a three-notch burst can skip straight into a combat order
         // before the player has seen which command received focus.
         int next = current < 0
-            ? (direction > 0 ? Math.min(steps - 1, selectable.size() - 1)
-                : Math.max(0, selectable.size() - steps))
+            ? (direction > 0 ? 0 : selectable.size() - 1)
             // Stop at the first/last control instead of wrapping from Close
             // to Attack. Further wheel notches at the edge are harmless.
             : Math.max(0, Math.min(selectable.size() - 1, current + direction * steps));
