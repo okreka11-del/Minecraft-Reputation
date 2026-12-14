@@ -26,6 +26,7 @@ public final class ReputationKeys {
     private static net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> shiftGestureDimension;
     // A delayed overview must not reopen the army menu after another GUI appears.
     private static boolean armyOpenPending;
+    private static boolean armyBindingWasDown;
     // Use monotonic wall time: game ticks can slow down under server/client lag,
     // leaving the player waiting much longer than five actual seconds.
     private static long armyRequestNanos;
@@ -162,6 +163,11 @@ public final class ReputationKeys {
             // Holding or repeatedly tapping G while awaiting the reply must not resend it.
             boolean armyPressed = false;
             while (ARMY.consumeClick()) armyPressed = true;
+            // A held binding can generate repeat events while the server is preparing
+            // the overview. Require release before another press can cancel or reopen it.
+            boolean armyDown = ARMY.isDown();
+            if (armyBindingWasDown) armyPressed = false;
+            armyBindingWasDown = armyDown;
             boolean villagePressed = false;
             while (VILLAGE.consumeClick()) villagePressed = true;
             boolean journalPressed = false;
